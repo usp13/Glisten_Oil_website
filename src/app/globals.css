@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FFFFFF;
+  --color-foreground: #1F1A15;
+  --color-ivory: #FAF7F2;
+  --color-cream: #F3ECE1;
+  --color-sand: #E7DDD0;
+  --color-amber-soft: #C6934B;
+  --color-amber: #9A6324;
+  --color-amber-deep: #744716;
+  --color-espresso: #3B2816;
+  --color-ink: #1F1A15;
+  --color-muted: #665B50;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond Variable", Georgia, Cambria, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+  background-color: #FFFFFF;
+  color: #1F1A15;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #1F1A15;
+  overflow-x: clip;
+  font-family: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: rgba(154, 99, 36, 0.12);
+}
+
+a,
+button,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: "Cormorant Garamond Variable", Georgia, Cambria, "Times New Roman", serif;
+  text-wrap: balance;
+}
+
+/* Hide scrollbars cleanly for horizontal filter pill rails on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+::selection {
+  background-color: #EFE2CE;
+  color: #3B2816;
+}

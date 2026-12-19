@@ -1,0 +1,170 @@
+export interface ResourceDocument {
+  id: string;
+  title: string;
+  category: "TDS" | "MSDS" | "COA Sample" | "Certificate" | "Brochure";
+  productSlug?: string;
+  code: string;
+  version: string;
+  updatedAt: string;
+  fileSize: string;
+  summary: string;
+  details: string[];
+}
+
+export const RESOURCES: ResourceDocument[] = [
+  {
+    id: "tds-fsg-castor-oil",
+    title: "First Special Grade (FSG) Castor Oil — Technical Data Sheet",
+    category: "TDS",
+    productSlug: "first-special-grade-castor-oil",
+    code: "GI-TDS-001",
+    version: "Rev 4.2",
+    updatedAt: "Oct 2026",
+    fileSize: "340 KB",
+    summary: "Complete physicochemical limits, AOCS test methods, handling guidelines, and bulk load specifications for FSG export lots.",
+    details: [
+      "Product: First Special Grade (FSG) Castor Oil (CAS: 8001-79-4, HS: 1515.30)",
+      "Acid Value: 2.0 mg KOH/g max | Moisture: 0.25% max | Hydroxyl Value: 160 min",
+      "Lovibond Color (5¼\" cell): 2.0 Red / 20.0 Yellow max",
+      "Iodine Value (Wijs): 82 – 90 | Saponification Value: 177 – 187 mg KOH/g",
+      "Packaging: 200 kg Drums, IBC Totes, 22 MT Flexitank, ISO Tank",
+      "Shelf Life: 24 months in sealed original containers below 35°C",
+    ],
+  },
+  {
+    id: "tds-ppg-castor-oil",
+    title: "Pale Pressed Grade (PPG) Castor Oil — Technical Data Sheet",
+    category: "TDS",
+    productSlug: "pale-pressed-castor-oil",
+    code: "GI-TDS-002",
+    version: "Rev 3.8",
+    updatedAt: "Sep 2026",
+    fileSize: "310 KB",
+    summary: "Low-color refined parameters suitable for personal care, clear coatings, inks, and polyurethane formulations.",
+    details: [
+      "Product: Pale Pressed Grade (PPG) Castor Oil (CAS: 8001-79-4)",
+      "Acid Value: 0.8 mg KOH/g max | Moisture: 0.20% max",
+      "Lovibond Color (5¼\" cell): 0.8 Red / 8.0 Yellow max",
+      "Peroxide Value: 5.0 meq/kg max | Hydroxyl Value: 160 min",
+      "Applications: Cosmetics, clear varnishes, bio-lubricants, pigment dispersion",
+    ],
+  },
+  {
+    id: "tds-bp-usp-castor-oil",
+    title: "Refined BP / USP / EP Castor Oil — Monograph Data Sheet",
+    category: "TDS",
+    productSlug: "refined-bp-usp-castor-oil",
+    code: "GI-TDS-004",
+    version: "Rev 5.0",
+    updatedAt: "Nov 2026",
+    fileSize: "410 KB",
+    summary: "Pharmacopoeia compliance summary covering identification tests, UV absorbance, peroxide value, and microbial limits.",
+    details: [
+      "Monograph Compliance: BP / USP / EP / IP",
+      "Acid Value: 0.8 mg KOH/g max | Water Content (KF): 0.3% max",
+      "Specific Absorbance at 268 nm: ≤ 0.7 | Peroxide Value: ≤ 10.0 meq/kg",
+      "Microbiology: TAMC < 100 CFU/g | TYMC < 10 CFU/g",
+      "Nitrogen-purged bulk packaging available for extended 36-month stability",
+    ],
+  },
+  {
+    id: "msds-castor-oil",
+    title: "Castor Oil (All Non-Modified Grades) — Safety Data Sheet (MSDS)",
+    category: "MSDS",
+    code: "GI-SDS-001",
+    version: "GHS Rev 9",
+    updatedAt: "Aug 2026",
+    fileSize: "485 KB",
+    summary: "GHS/CLP compliant 16-section Safety Data Sheet covering storage, transport classification, first aid, and disposal.",
+    details: [
+      "Hazard Classification: Not classified as hazardous under GHS / CLP / OSHA HCS",
+      "UN Number / Transport: Non-regulated cargo (Road, Sea, Air)",
+      "Flash Point: > 229°C (Open Cup) | Auto-ignition: ~448°C",
+      "Storage: Tightly sealed, cool, well-ventilated area away from strong oxidizers",
+      "Spill Control: Absorb with inert material (sand/vermiculite); prevent drain entry",
+    ],
+  },
+  {
+    id: "msds-12-hsa",
+    title: "12-Hydroxy Stearic Acid (12-HSA) — Safety Data Sheet",
+    category: "MSDS",
+    productSlug: "12-hydroxy-stearic-acid",
+    code: "GI-SDS-006",
+    version: "GHS Rev 8",
+    updatedAt: "Jul 2026",
+    fileSize: "390 KB",
+    summary: "Safety, dust handling, and maritime shipping precautions for flake and powder grades of 12-HSA.",
+    details: [
+      "CAS: 106-14-9 | EINECS: 203-366-1",
+      "Physical State: Off-white solid flakes | Melting Point: 73 – 76°C",
+      "Handling: Avoid dust accumulation; use standard PPE (gloves, safety glasses)",
+      "Transport: Non-hazardous under IMDG / IATA / ADR",
+    ],
+  },
+  {
+    id: "coa-sample-fsg",
+    title: "Sample Certificate of Analysis (COA) — FSG Lot #GI-26114",
+    category: "COA Sample",
+    productSlug: "first-special-grade-castor-oil",
+    code: "GI-COA-SAMPLE",
+    version: "Lot 26114",
+    updatedAt: "Nov 2026",
+    fileSize: "215 KB",
+    summary: "Reference export COA illustrating actual measured laboratory values signed by our QA Manager before vessel loading.",
+    details: [
+      "Lot Number: GI-26114 | Production Date: Nov 2026 | Best Before: Nov 2028",
+      "Acid Value: 1.18 mg KOH/g (Limit: 2.0 max) — PASS",
+      "Moisture & Volatiles: 0.14% (Limit: 0.25% max) — PASS",
+      "Color (5¼\" Lovibond): 1.3 Red / 12.0 Yellow — PASS",
+      "Ricinoleic Acid (GC-FID): 88.4% — PASS",
+      "Signed by: Quality Assurance Laboratory, Glisten International",
+    ],
+  },
+  {
+    id: "cert-iso-9001",
+    title: "ISO 9001:2015 Quality Management Certificate",
+    category: "Certificate",
+    code: "GI-CERT-QMS",
+    version: "Valid 2025–2028",
+    updatedAt: "Jan 2026",
+    fileSize: "520 KB",
+    summary: "Accredited scope covering manufacturing, refining, testing, and export of castor oil and castor derivatives.",
+    details: [
+      "Standard: ISO 9001:2015 Quality Management Systems",
+      "Scope: Crushing, refining, filtration, and international export of castor oil grades",
+      "Surveillance Audits: Completed annually with zero major non-conformities",
+      "Full verified copy provided upon RFQ or vendor onboarding request",
+    ],
+  },
+  {
+    id: "cert-kosher-halal",
+    title: "Kosher & Halal Compliance Declaration Pack",
+    category: "Certificate",
+    code: "GI-CERT-KH",
+    version: "2026 Annual",
+    updatedAt: "Feb 2026",
+    fileSize: "380 KB",
+    summary: "Summary declarations for food, pharmaceutical, and cosmetic buyers requiring Kosher and Halal assurance.",
+    details: [
+      "Applicable Grades: Cold Pressed Virgin, PPG, BP/USP/EP, HCO",
+      "Facility Standard: Dedicated plant-origin processing (zero animal derivatives)",
+      "Allergen Status: Gluten-free, GMO-free, Vegan & Cruelty-free",
+    ],
+  },
+  {
+    id: "brochure-corporate-2026",
+    title: "Glisten International — Corporate & Export Product Brochure",
+    category: "Brochure",
+    code: "GI-BRO-2026",
+    version: "Edition 2026",
+    updatedAt: "Dec 2026",
+    fileSize: "2.4 MB",
+    summary: "Complete overview of Glisten International's capabilities, product matrix, container capacities, and global ports.",
+    details: [
+      "Company Profile: Glisten International — Gujarat, India",
+      "Core Portfolio: Base Oils, BP/USP/EP Grades, Derivatives, Organic Castor Meal",
+      "Logistics Hubs: Mundra Port & Kandla Port (Deendayal Port)",
+      "Global Reach: 35+ export destinations across Europe, Americas, Middle East & Asia",
+    ],
+  },
+];
