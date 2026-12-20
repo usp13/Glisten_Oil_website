@@ -105,7 +105,7 @@ export function GlobalMapClient() {
                       isSelected ? "fill-[#744716]" : "fill-[#4D4339]"
                     }`}
                   >
-                    {reg.region.split(" ")[0]} ({reg.share})
+                    {reg.region.split(" ")[0]}
                   </text>
                 </g>
               );
@@ -137,10 +137,7 @@ export function GlobalMapClient() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9A6324]">
-              <Globe2 className="w-3.5 h-3.5" /> Active Region
-            </span>
-            <span className="rounded-full bg-[#FAF7F2] border border-[#E7DDD0] px-3 py-1 text-[12px] font-semibold text-[#744716]">
-              {activeRegion.share} Export Share
+              <Globe2 className="w-3.5 h-3.5" /> Export Route
             </span>
           </div>
 
@@ -162,20 +159,6 @@ export function GlobalMapClient() {
                 <p className="text-[11px] uppercase tracking-[0.12em] text-[#8A7D6F]">Typical Ocean Transit</p>
                 <p className="font-medium text-[#1F1A15] mt-0.5">{activeRegion.transitDays}</p>
               </div>
-            </div>
-          </div>
-
-          <div className="pt-2">
-            <p className="text-[11px] uppercase tracking-[0.12em] text-[#8A7D6F] mb-2.5">Countries Served</p>
-            <div className="flex flex-wrap gap-2">
-              {activeRegion.countries.map((country) => (
-                <span
-                  key={country}
-                  className="rounded-full bg-[#FAF7F2] border border-[#E7DDD0] px-3 py-1 text-[12px] text-[#4D4339]"
-                >
-                  {country}
-                </span>
-              ))}
             </div>
           </div>
         </div>

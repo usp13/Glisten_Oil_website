@@ -1,132 +1,127 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Award, Factory, Globe2, Handshake } from "lucide-react";
-import { PageHero, SectionHeader } from "@/components/SectionHeader";
-import { COMPANY } from "@/data/company";
+import { Award, Globe2, Heart, Target, Eye, Sparkles } from "lucide-react";
+import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
+import { PageHero, CTABanner } from "@/components/site/SharedSections";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "Learn about Glisten International's manufacturing heritage, sourcing network, and global export mission.",
+  title: "About",
+  description:
+    "Glisten International is an India-based agricultural export company specializing in premium castor oil and derivatives for global buyers.",
 };
-
-const MILESTONES = [
-  { year: "2008", title: "Founded in North Gujarat", desc: "Established our first mechanical expeller crushing unit in Palanpur, the heart of India's castor belt." },
-  { year: "2013", title: "Refining & Filtration Expansion", desc: "Commissioned stainless-steel bleaching and Pale Pressed (PPG) refining lines for cosmetic exports." },
-  { year: "2018", title: "Pharma & Global Compliance", desc: "Achieved GMP, ISO 9001, Kosher, and Halal certifications; opened export routes into Europe and Japan." },
-  { year: "2023", title: "Derivatives & Bulk Flexitanks", desc: "Expanded annual throughput to 24,000 MT with dedicated 12-HSA, HCO, and heated ISO-tank dispatch." },
-  { year: "2026", title: "35+ Export Destinations", desc: "Partnering with leading chemical, cosmetic, and pharma buyers across five continents." },
-];
 
 export default function AboutPage() {
   return (
-    <div className="bg-white">
+    <>
       <PageHero
-        eyebrow="About Glisten International"
-        title="Rooted in Purity. Built for Global Supply Chains."
-        description="We combine Gujarat's centuries-old castor cultivation expertise with modern refining discipline and transparent international export execution."
+        eyebrow="About Us"
+        title={
+          <>
+            From Gujarat&apos;s castor belt to{" "}
+            <em className="text-gold-soft not-italic font-display italic">global markets.</em>
+          </>
+        }
+        sub="An export-oriented company built on trust, traceability and a singular focus on castor oil and its derivatives."
       />
 
-      {/* Story Split */}
-      <section className="py-12 sm:py-20 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9A6324]">Our Purpose</p>
-            <h2 className="font-display text-4xl font-medium text-[#1F1A15] leading-[1.1]">
-              One focused crop. Consistent world-class execution.
-            </h2>
-            <p className="text-[15px] leading-relaxed text-[#665B50]">
-              Glisten International specializes exclusively in Ricinus communis oil and its derivatives. By focusing our
-              engineering, analytical lab, and farmer relationships on a single botanical feedstock, we maintain tight
-              specifications across every harvest cycle.
-            </p>
-            <p className="text-[15px] leading-relaxed text-[#665B50]">
-              From 200 kg lacquer-lined drums for specialty cosmetic brands to 22 MT flexitanks and nitrogen-blanketed
-              ISO tanks for multinational chemical plants, our team handles refining, testing, customs documentation,
-              and port logistics under one roof.
-            </p>
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              {COMPANY.stats.map((s) => (
-                <div key={s.label} className="border border-[#E7DDD0] bg-[#FAF7F2] rounded-xl p-4">
-                  <p className="font-display text-3xl font-semibold text-[#9A6324]">{s.value}</p>
-                  <p className="text-[12px] text-[#665B50] mt-1">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl overflow-hidden border border-[#E7DDD0] aspect-[4/3]">
+      <section className="py-20 lg:py-28 bg-white">
+        <div className="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <Reveal className="lg:col-span-6">
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden">
               <img
-                src="/images/export-packaging.jpg"
-                alt="Glisten International bulk oil refining and export warehouse"
-                width={1120}
-                height={630}
+                src="/agri/about.jpg"
+                alt="Processing facility"
+                className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover"
               />
             </div>
+          </Reveal>
+          <div className="lg:col-span-6 space-y-8">
+            <Reveal>
+              <span className="eyebrow">Our Story</span>
+              <h2 className="section-title mt-5 text-balance">
+                A specialist house, not a generalist trader.
+              </h2>
+              <p className="mt-6 text-muted-foreground leading-relaxed">
+                Glisten International was founded with a clear mandate: deliver premium-quality
+                castor oil and derivatives to international industrial buyers with the consistency,
+                compliance and care of a dedicated specialist. We focus on one crop and do it
+                exceptionally well.
+              </p>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Headquartered in Gujarat — the heart of India&apos;s castor production — we work directly
+                with regional growers and certified crushing units to give our buyers a dependable,
+                audit-friendly supply chain.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Core Pillars */}
-      <section className="py-14 sm:py-20 bg-[#FAF7F2] border-y border-[#E7DDD0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <SectionHeader eyebrow="How We Operate" title="Four Pillars of Glisten International" />
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section
+        className="py-20 lg:py-28 bg-cream"
+        style={{ background: "color-mix(in oklab, var(--cream) 60%, white)" }}
+      >
+        <div className="container-x grid md:grid-cols-3 gap-6">
+          {[
+            {
+              Icon: Target,
+              t: "Mission",
+              d: "To be a reliable castor oil export partner for global industries — measured by long-term repeat relationships, not one-off transactions.",
+            },
+            {
+              Icon: Eye,
+              t: "Vision",
+              d: "A globally recognized Indian export house known for specialty quality, compliance, and transparent buyer partnerships.",
+            },
+            {
+              Icon: Heart,
+              t: "Values",
+              d: "Integrity in every contract. Transparency in every shipment. Excellence in every batch we ship out of India.",
+            },
+          ].map((v, i) => (
+            <Reveal key={v.t} delay={i * 0.1}>
+              <div className="bg-white p-8 lg:p-10 rounded-3xl h-full border border-border">
+                <v.Icon className="w-8 h-8 text-green" strokeWidth={1.5} />
+                <h3 className="font-display text-2xl text-navy mt-6">{v.t}</h3>
+                <p className="mt-4 text-muted-foreground leading-relaxed">{v.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 lg:py-28 bg-navy-dark text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_30%,color-mix(in_oklab,var(--green)_40%,transparent),transparent_50%)]" />
+        <div className="container-x relative">
+          <Reveal className="max-w-2xl">
+            <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>
+              What Sets Us Apart
+            </span>
+            <h2 className="font-display text-white text-3xl sm:text-4xl lg:text-5xl mt-5 leading-tight">
+              Built around six pillars that <span className="italic text-gold-soft">define us.</span>
+            </h2>
+          </Reveal>
+          <Stagger className="mt-14 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
             {[
-              { icon: Award, title: "Grade Precision", desc: "Strict adherence to BS 650, BP, USP, and EP monographs with AOCS-validated lab testing." },
-              { icon: Factory, title: "Modern Infrastructure", desc: "Continuous mechanical pressing, stainless-steel refining, and clean drum-filling bays." },
-              { icon: Globe2, title: "Export Agility", desc: "Strategic proximity to Mundra and Kandla ports ensures rapid vessel turnaround." },
-              { icon: Handshake, title: "Long-Term Trust", desc: "Transparent pricing, fixed-period supply contracts, and dedicated account managers." },
-            ].map((item) => (
-              <div key={item.title} className="bg-white border border-[#E7DDD0] rounded-2xl p-6">
-                <div className="w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#E7DDD0] flex items-center justify-center text-[#9A6324] mb-4">
-                  <item.icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-[16px] font-semibold text-[#1F1A15]">{item.title}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#665B50]">{item.desc}</p>
-              </div>
+              { Icon: Globe2, t: "Export-Oriented Company", d: "Built from day one around international trade standards." },
+              { Icon: Award, t: "Direct Gujarat Sourcing", d: "Working directly in India's leading castor-producing belt." },
+              { Icon: Sparkles, t: "Quality Assurance", d: "Pharmacopeia-grade testing verified at batch level." },
+              { Icon: Target, t: "Competitive Pricing", d: "Direct-from-source advantage with transparent Incoterms." },
+              { Icon: Heart, t: "Timely Dispatch", d: "Coordinated shipping through Mundra and Kandla ports." },
+              { Icon: Eye, t: "Customer-Centric", d: "Responsive, dedicated support for every inquiry." },
+            ].map(({ Icon, t, d }) => (
+              <StaggerItem key={t} className="bg-navy-dark hover:bg-navy transition-colors p-8 min-h-[180px]">
+                <Icon className="w-6 h-6 text-gold-soft" strokeWidth={1.5} />
+                <div className="font-display text-lg text-white mt-5">{t}</div>
+                <div className="mt-2 text-sm text-white/60">{d}</div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
-          <SectionHeader eyebrow="Our Journey" title="Key Milestones" align="center" />
-          <div className="mt-10 sm:mt-14 space-y-0 border-l border-[#E7DDD0] ml-2 sm:ml-24">
-            {MILESTONES.map((m) => (
-              <div key={m.year} className="relative pl-7 sm:pl-12 pb-8 sm:pb-10 last:pb-0">
-                <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#9A6324] ring-4 ring-white" />
-                <span className="block sm:absolute sm:-left-24 sm:top-0 font-display text-2xl font-semibold text-[#9A6324] mb-1 sm:mb-0">
-                  {m.year}
-                </span>
-                <h3 className="text-[17px] font-semibold text-[#1F1A15]">{m.title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#665B50] max-w-2xl">{m.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="py-12 sm:py-16 bg-[#FAF7F2] border-t border-[#E7DDD0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
-          <div>
-            <h3 className="font-display text-3xl font-medium text-[#1F1A15]">Partner with our export team.</h3>
-            <p className="text-[14px] text-[#665B50] mt-1">Schedule a virtual facility tour or request evaluation samples.</p>
-          </div>
-          <Link
-            href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#9A6324] hover:bg-[#744716] text-white px-7 py-3 min-h-[46px] text-[13.5px] font-medium transition-colors"
-          >
-            Contact Us <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
-    </div>
+      <CTABanner image="/agri/export.jpg" />
+    </>
   );
 }

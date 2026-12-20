@@ -1,27 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/cormorant-garamond";
-import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import { QuoteProvider } from "@/components/QuoteContext";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { MobileQuickBar } from "@/components/MobileQuickBar";
+import { SiteHeader, SiteFooter, FloatingActions } from "@/components/site/Layout";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFFFFF",
+  themeColor: "#142033",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "Glisten International — Pure Castor Oil & Global Export",
+    default: "Glisten International — India's Trusted Castor Oil Export Partner",
     template: "%s | Glisten International",
   },
   description:
-    "B2B processor and global exporter of FSG, Pale Pressed, Cold Pressed Virgin, BP/USP/EP Castor Oil and specialty castor derivatives from Gujarat, India.",
+    "Premium castor oil and castor oil derivatives exporter from Gujarat, India. Supplying pharmaceutical, cosmetics, lubricant, and industrial buyers worldwide.",
 };
 
 export default function RootLayout({
@@ -31,12 +29,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className="bg-white text-[#1F1A15] min-h-screen flex flex-col antialiased">
+      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-background text-foreground antialiased">
         <QuoteProvider>
-          <Navbar />
+          <SiteHeader />
           <main className="flex-1">{children}</main>
-          <Footer />
-          <MobileQuickBar />
+          <SiteFooter />
+          <FloatingActions />
         </QuoteProvider>
       </body>
     </html>

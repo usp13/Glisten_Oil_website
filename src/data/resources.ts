@@ -164,7 +164,7 @@ export const RESOURCES: ResourceDocument[] = [
       "Company Profile: Glisten International — Gujarat, India",
       "Core Portfolio: Base Oils, BP/USP/EP Grades, Derivatives, Organic Castor Meal",
       "Logistics Hubs: Mundra Port & Kandla Port (Deendayal Port)",
-      "Global Reach: 35+ export destinations across Europe, Americas, Middle East & Asia",
+      "Export Capability: Worldwide container shipping via Mundra & Kandla ports",
     ],
   },
 ];

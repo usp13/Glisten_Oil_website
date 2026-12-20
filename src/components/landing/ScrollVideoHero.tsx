@@ -30,27 +30,27 @@ export interface StoryBeat {
 const DEFAULT_BEATS: StoryBeat[] = [
   {
     id: "beat-hero",
-    eyebrow: "Glisten International • Gujarat, India",
-    title: "Pure Golden Oil.",
-    highlight: "Global Standard.",
+    eyebrow: "Gujarat, India · Export-Grade Castor Oil",
+    title: "India's Trusted",
+    highlight: "Castor Oil Export Partner",
     description:
-      "Refining and exporting FSG, Pale Pressed, Cold Pressed Virgin, and BP/USP/EP Castor Oils to 35+ countries.",
+      "Supplying premium quality castor oil and castor oil derivatives to global markets with consistent quality, reliable logistics, and international standards.",
     badgeLabel: "Pure Origin",
-    badgeSublabel: "Gujarat, India • Export Grade",
+    badgeSublabel: "Gujarat, India · Export Grade",
     range: [0, 0.18],
     align: "left",
     verticalAlign: "center",
-    primaryCta: { label: "Request Bulk Quote", href: "/quote" },
-    secondaryCta: { label: "Explore Grades", href: "/products" },
-    badges: ["ISO 9001 & GMP", "REACH Registered"],
+    primaryCta: { label: "Request a Quote", href: "/inquiry" },
+    secondaryCta: { label: "Contact Us", href: "/contact" },
+    badges: ["ISO 9001 & GMP", "REACH Compliant"],
   },
   {
     id: "beat-origin",
-    eyebrow: "01 • Farm-to-Port Heritage",
+    eyebrow: "01 · Direct Sourcing",
     title: "Single-Origin Seeds.",
     highlight: "Zero-Waste Pressing.",
     description:
-      "Harvested across Gujarat with direct smallholder partnerships—preserving full ricinoleic purity from intake to refining.",
+      "Sourced directly across Gujarat's castor belt — preserving full ricinoleic purity from farm gate to refining.",
     badgeLabel: "Cold Pressed",
     badgeSublabel: "Zero-Waste Botanical Craft",
     range: [0.24, 0.46],
@@ -59,11 +59,11 @@ const DEFAULT_BEATS: StoryBeat[] = [
   },
   {
     id: "beat-quality",
-    eyebrow: "02 • Analytical Precision",
+    eyebrow: "02 · Quality Assurance",
     title: "88%+ Ricinoleic Acid.",
-    highlight: "Lab-Verified Every Lot.",
+    highlight: "100% Batch QC.",
     description:
-      "In-house GC-FID fatty-acid profiling, Lovibond color checks, and low-moisture controls deliver seamless customs clearance worldwide.",
+      "FFA, moisture, Lovibond color, viscosity, and GC-FID profiling verified independently before every shipment.",
     badgeLabel: "Lab Verified",
     badgeSublabel: "88%+ Ricinoleic Acid Purity",
     range: [0.54, 0.76],
@@ -72,18 +72,18 @@ const DEFAULT_BEATS: StoryBeat[] = [
   },
   {
     id: "beat-cta",
-    eyebrow: "03 • Global Export Desk",
-    title: "Shipped to 35+ Countries.",
+    eyebrow: "03 · Global Export Desk",
+    title: "Global Trade Lanes.",
     highlight: "Ready for Bulk Export.",
     description:
-      "Drums, IBC totes, 22 MT flexitanks, and heated ISO tanks dispatched weekly from Mundra & Kandla ports.",
-    badgeLabel: "Global Export",
-    badgeSublabel: "35+ Countries • Mundra Port",
+      "Drums, IBC totes, 22 MT flexitanks, and heated ISO tanks dispatched via Mundra & Kandla ports.",
+    badgeLabel: "Export Ready",
+    badgeSublabel: "FOB Mundra & Kandla Port",
     range: [0.84, 1.0],
     align: "center",
     verticalAlign: "bottom",
-    primaryCta: { label: "Build an RFQ Quote", href: "/quote" },
-    secondaryCta: { label: "Download TDS / MSDS", href: "/resources", icon: "download" },
+    primaryCta: { label: "Request a Quote", href: "/inquiry" },
+    secondaryCta: { label: "Product Catalog", href: "/products", icon: "download" },
   },
 ];
 
@@ -195,7 +195,7 @@ export function ScrollVideoHero({
       offsetX = (targetW - drawW) / 2;
     }
 
-    ctx.fillStyle = "#1F1A15";
+    ctx.fillStyle = "#101A2C";
     ctx.fillRect(0, 0, targetW, targetH);
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
@@ -523,7 +523,7 @@ export function ScrollVideoHero({
     <section
       ref={sectionRef}
       aria-label="Glisten International showcase"
-      className="relative w-full bg-[#1F1A15] overflow-hidden"
+      className="relative w-full bg-navy-dark overflow-hidden"
     >
       <div
         ref={stageRef}
@@ -536,18 +536,26 @@ export function ScrollVideoHero({
           aria-hidden="true"
         />
 
-        {/* Subtle gradient scrims for crisp legibility without washing out golden oil tones */}
+        {/* Navy & subtle gold gradient scrims matching agri-export-hub-main */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1F1A15]/75 via-[#1F1A15]/28 to-[#1F1A15]/40 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to bottom, color-mix(in oklab, var(--navy-dark) 72%, transparent), color-mix(in oklab, var(--navy-dark) 26%, transparent), color-mix(in oklab, var(--navy-dark) 78%, transparent))",
+          }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1F1A15]/60 via-transparent to-[#1F1A15]/35 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to right, color-mix(in oklab, var(--navy-dark) 62%, transparent), transparent 55%, color-mix(in oklab, var(--navy-dark) 40%, transparent))",
+          }}
         />
 
         {/* Storytelling Overlay Beats */}
-        <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="relative z-10 h-full container-x">
           {beats.map((beat, idx) => {
             const alignment =
               beat.align === "center"
@@ -565,9 +573,9 @@ export function ScrollVideoHero({
             const vAlign =
               beat.verticalAlign === "bottom"
                 ? "justify-end pb-14 sm:pb-16 lg:pb-20"
-                : "justify-center pt-16 sm:pt-20 pb-14";
+                : "justify-center pt-20 pb-14";
             const maxW =
-              beat.align === "center" ? "max-w-2xl" : "max-w-md lg:max-w-[460px]";
+              beat.align === "center" ? "max-w-2xl" : "max-w-md lg:max-w-[480px]";
 
             return (
               <div
@@ -579,39 +587,39 @@ export function ScrollVideoHero({
                   opacity: idx === 0 ? 1 : 0,
                   pointerEvents: idx === 0 ? "auto" : "none",
                 }}
-                className={`absolute inset-x-5 sm:inset-x-8 lg:inset-x-12 inset-y-0 flex flex-col ${vAlign} will-change-transform`}
+                className={`absolute inset-x-6 inset-y-0 flex flex-col ${vAlign} will-change-transform`}
               >
                 <div className={`${maxW} flex flex-col ${alignment}`}>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#1F1A15]/45 backdrop-blur-md px-3.5 sm:px-4 py-1.5 mb-5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#DFB271] shrink-0" />
-                    <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3E4CA]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-dark/55 backdrop-blur-md px-3.5 py-1.5 mb-5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-soft shrink-0" />
+                    <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-soft">
                       {beat.eyebrow}
                     </span>
                   </div>
 
                   {idx === 0 ? (
-                    <h1 className="font-display text-[36px] sm:text-5xl lg:text-[60px] font-medium tracking-tight text-white leading-[1.04] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+                    <h1 className="font-display text-[36px] sm:text-5xl lg:text-[58px] font-medium tracking-[-0.025em] text-white leading-[1.04] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
                       {beat.title}
                       {beat.highlight && (
                         <>
                           <br />
-                          <span className="text-[#E3B46F] italic">{beat.highlight}</span>
+                          <span className="text-gold-soft italic">{beat.highlight}</span>
                         </>
                       )}
                     </h1>
                   ) : (
-                    <h2 className="font-display text-[32px] sm:text-4xl lg:text-[52px] font-medium tracking-tight text-white leading-[1.06] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+                    <h2 className="font-display text-[32px] sm:text-4xl lg:text-[50px] font-medium tracking-[-0.025em] text-white leading-[1.06] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
                       {beat.title}
                       {beat.highlight && (
                         <>
                           <br />
-                          <span className="text-[#E3B46F] italic">{beat.highlight}</span>
+                          <span className="text-gold-soft italic">{beat.highlight}</span>
                         </>
                       )}
                     </h2>
                   )}
 
-                  <p className="mt-4 sm:mt-6 text-[14.5px] sm:text-[16.5px] leading-relaxed text-white/90 max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
+                  <p className="mt-4 sm:mt-6 text-[14.5px] sm:text-[16px] leading-relaxed text-white/85 max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
                     {beat.description}
                   </p>
 
@@ -620,19 +628,13 @@ export function ScrollVideoHero({
                       className={`mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto ${justifyCta}`}
                     >
                       {beat.primaryCta && (
-                        <Link
-                          href={beat.primaryCta.href}
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6934B] hover:bg-[#9A6324] text-white px-7 py-3.5 min-h-[48px] text-[14px] font-medium tracking-wide transition-colors shadow-lg"
-                        >
+                        <Link href={beat.primaryCta.href} className="btn-primary min-h-[48px]">
                           {beat.primaryCta.label}
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       )}
                       {beat.secondaryCta && (
-                        <Link
-                          href={beat.secondaryCta.href}
-                          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-7 py-3.5 min-h-[48px] text-[14px] font-medium transition-colors"
-                        >
+                        <Link href={beat.secondaryCta.href} className="btn-ghost min-h-[48px]">
                           {beat.secondaryCta.icon === "download" && <FileDown className="w-4 h-4" />}
                           {beat.secondaryCta.label}
                         </Link>
@@ -644,7 +646,7 @@ export function ScrollVideoHero({
                     <div className={`mt-6 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-white/85 ${justifyCta}`}>
                       {beat.badges.map((badge) => (
                         <span key={badge} className="inline-flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#E3B46F]" /> {badge}
+                          <CheckCircle2 className="w-3.5 h-3.5 text-gold-soft" /> {badge}
                         </span>
                       ))}
                     </div>
@@ -655,17 +657,17 @@ export function ScrollVideoHero({
           })}
         </div>
 
-        {/* Contextual solid brand plate covering the bottom-right corner watermark, synced to active beat */}
+        {/* Contextual solid navy/gold brand plate covering the bottom-right video corner watermark */}
         <div
           ref={badgeBoxRef}
-          className="absolute z-20 hidden flex-col justify-center rounded-xl bg-[#1F1A15] border border-[#C6934B]/55 px-4 py-3 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.6)] pointer-events-none select-none"
+          className="absolute z-20 hidden flex-col justify-center rounded-xl bg-navy-dark border border-gold/45 px-4 py-3 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.6)] pointer-events-none select-none"
           style={{ minWidth: 196, minHeight: 76 }}
         >
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E3B46F] shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-gold-soft shrink-0" />
             <span
               ref={badgeTitleRef}
-              className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#E3B46F] whitespace-nowrap"
+              className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold-soft whitespace-nowrap"
             >
               {beats[0]?.badgeLabel}
             </span>
@@ -678,13 +680,13 @@ export function ScrollVideoHero({
           </span>
         </div>
 
-        {/* Thin golden-brown scroll progress bar */}
+        {/* Thin emerald-to-gold scroll progress bar */}
         {!reducedMotion && (
           <div className="absolute bottom-0 inset-x-0 h-[3px] bg-white/15 z-20 pointer-events-none">
             <div
               ref={progressBarRef}
               style={{ transform: "scaleX(0)" }}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#9A6324] via-[#C6934B] to-[#E3B46F]"
+              className="h-full w-full origin-left bg-gradient-to-r from-green via-gold to-gold-soft"
             />
           </div>
         )}
@@ -692,33 +694,33 @@ export function ScrollVideoHero({
         {/* Minimal Preloader Overlay */}
         <div
           aria-hidden={isReady}
-          className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#FFFFFF] transition-opacity duration-700 ${
+          className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-navy-dark transition-opacity duration-700 ${
             isReady ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
           <div className="flex flex-col items-center gap-5 px-6 text-center">
-            <div className="w-14 h-14 rounded-xl overflow-hidden border border-[#E7DDD0] bg-white flex items-center justify-center shadow-sm">
+            <div className="w-14 h-14 rounded-xl overflow-hidden border border-white/15 bg-white/10 backdrop-blur-md flex items-center justify-center p-2">
               <img
-                src="/images/glisten-logo.jpeg"
+                src="/agri/GlistenLogoRemovebg.png"
                 alt="Glisten International"
                 width={56}
                 height={56}
-                className="w-16 h-16 object-contain mix-blend-multiply scale-110"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#9A6324]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-soft">
                 Glisten International
               </p>
-              <p className="font-display text-2xl text-[#1F1A15]">Preparing visual showcase</p>
+              <p className="font-display text-2xl text-white">Preparing visual showcase</p>
             </div>
-            <div className="w-56 h-[3px] rounded-full bg-[#EFE6D8] overflow-hidden">
+            <div className="w-56 h-[3px] rounded-full bg-white/15 overflow-hidden">
               <div
                 style={{ width: `${loadProgress}%` }}
-                className="h-full bg-[#9A6324] transition-all duration-150"
+                className="h-full bg-gradient-to-r from-green to-gold-soft transition-all duration-150"
               />
             </div>
-            <p className="text-[12px] font-medium tabular-nums text-[#665B50]">{loadProgress}%</p>
+            <p className="text-[12px] font-medium tabular-nums text-white/70">{loadProgress}%</p>
           </div>
         </div>
       </div>

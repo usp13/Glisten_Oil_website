@@ -30,7 +30,7 @@ export function Footer() {
             </div>
             <p className="text-[14px] leading-relaxed text-[#665B50] max-w-sm">
               Trusted Indian processor and bulk exporter of industrial, cosmetic, and pharmacopoeia-grade castor oils
-              and specialty derivatives shipped to 35+ countries worldwide.
+              and specialty derivatives prepared for global bulk export.
             </p>
             <div className="space-y-2.5 text-[13px] text-[#4D4339] pt-1">
               <p className="flex items-start gap-2.5">

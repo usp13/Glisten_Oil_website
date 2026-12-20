@@ -32,4 +32,5 @@ next-env.d.ts
 /data/submissions.json
 
 /public/*.mp4
+/*.mp4
 /agri-export-hub-main/

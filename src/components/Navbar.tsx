@@ -8,7 +8,7 @@ import { useQuote } from "./QuoteContext";
 
 const EXPORT_LINKS = [
   { href: "/packaging", label: "Packaging & Logistics", desc: "Drums, IBCs, Flexitanks & ISO tanks" },
-  { href: "/global-presence", label: "Global Presence", desc: "35+ export markets & port schedules" },
+  { href: "/global-presence", label: "Global Presence", desc: "Export routes & port schedules" },
   { href: "/sustainability", label: "Sustainability & Sourcing", desc: "Traceable farms & zero-waste milling" },
   { href: "/resources", label: "Resource Center", desc: "TDS, MSDS, COA samples & certificates" },
 ];
