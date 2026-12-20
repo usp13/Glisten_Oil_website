@@ -30,3 +30,6 @@ next-env.d.ts
 
 # local runtime submissions
 /data/submissions.json
+
+/public/*.mp4
+/agri-export-hub-main/

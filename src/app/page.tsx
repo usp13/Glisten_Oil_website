@@ -1,80 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, FileDown, Globe2, Sprout } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileDown, Globe2, Sprout } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { CERTIFICATIONS, COMPANY, INDUSTRIES } from "@/data/company";
 import { SectionHeader } from "@/components/SectionHeader";
 import { AddToQuoteButton } from "@/components/AddToQuoteButton";
+import { ScrollVideoHero } from "@/components/landing/ScrollVideoHero";
 
 export default function HomePage() {
   const featured = PRODUCTS.filter((p) => p.featured);
 
   return (
     <div className="bg-white">
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-white border-b border-[#E7DDD0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-          <div className="lg:col-span-6 relative z-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E7DDD0] bg-[#FAF7F2] px-3.5 sm:px-4 py-1.5 mb-5 sm:mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#9A6324] shrink-0" />
-              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#744716]">
-                Export-Grade Castor Oil &amp; Derivatives
-              </span>
-            </div>
-
-            <h1 className="font-display text-[40px] sm:text-5xl lg:text-[68px] font-medium tracking-tight text-[#1F1A15] leading-[1.04]">
-              Pure Golden Oil. <br />
-              <span className="text-[#9A6324] italic">Global Industrial</span> Standard.
-            </h1>
-
-            <p className="mt-4 sm:mt-6 text-[14.5px] sm:text-[16px] leading-relaxed text-[#665B50] max-w-xl">
-              Glisten International refines and exports First Special Grade, Pale Pressed, Cold Pressed Virgin, and
-              BP/USP/EP Castor Oils from Gujarat, India—serving formulators in 35+ countries with certified batch purity.
-            </p>
-
-            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-              <Link
-                href="/quote"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9A6324] hover:bg-[#744716] text-white px-7 py-3.5 min-h-[48px] text-[14px] font-medium tracking-wide transition-colors shadow-sm"
-              >
-                Request Bulk Quote
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/products"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D8CBB8] hover:border-[#9A6324] hover:text-[#9A6324] bg-white text-[#1F1A15] px-7 py-3.5 min-h-[48px] text-[14px] font-medium transition-colors"
-              >
-                Explore Product Grades
-              </Link>
-            </div>
-
-            <div className="mt-7 sm:mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] sm:text-[12.5px] text-[#665B50]">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6324]" /> ISO 9001 &amp; GMP
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6324]" /> REACH Registered
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6324]" /> FOB Mundra / CIF Global
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 relative">
-            <div className="relative rounded-2xl overflow-hidden border border-[#EFE6D8] bg-[#FAF7F2] aspect-[4/3] sm:aspect-[16/11] shadow-[0_28px_70px_-30px_rgba(116,71,22,0.22)]">
-              <img
-                src="/images/hero-castor-oil.jpg"
-                alt="Golden-brown castor oil pouring into clear glass laboratory vessel"
-                width={1200}
-                height={675}
-                fetchPriority="high"
-                decoding="sync"
-                className="w-full h-full object-cover object-right"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* APPLE-STYLE SCROLL-DRIVEN VIDEO HERO */}
+      <ScrollVideoHero mobileFramesDir="/frames-mobile" />
 
       {/* STATS RIBBON */}
       <section className="bg-[#FAF7F2] border-b border-[#E7DDD0]">
