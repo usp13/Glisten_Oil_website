@@ -77,7 +77,7 @@ export default function SustainabilityPage() {
               {
                 icon: Leaf,
                 title: "Bio-Based Alternative to Petrochemicals",
-                desc: "Our high-ricinoleic oil and 12-HSA derivatives help global formulators replace fossil-derived lubricants, polyols, and solvents with biodegradable plant chemistry.",
+                desc: "Our high-ricinoleic castor oil grades help global formulators replace fossil-derived lubricants, polyols, and solvents with biodegradable plant chemistry.",
               },
             ].map((item) => (
               <div key={item.title} className="bg-white border border-[#E7DDD0] rounded-2xl p-8 space-y-3">

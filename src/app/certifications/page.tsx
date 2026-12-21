@@ -61,7 +61,7 @@ export default function CertificationsPage() {
             <Reveal>
               <span className="eyebrow">What We Test</span>
               <h2 className="section-title mt-5 text-balance">
-                Six layers of quality, baked into every shipment.
+                Analytical checks completed before dispatch.
               </h2>
             </Reveal>
             <Stagger className="mt-12 space-y-4">

@@ -9,7 +9,7 @@ import { ArrowRight, CheckCircle2, FileDown } from "lucide-react";
 
 export const TOTAL_FRAMES = 300;
 export const FRAME_PATH = (index: number) =>
-  `/frames/frame_${String(index).padStart(4, "0")}.webp`;
+  `/frames/frame_${String(index).padStart(4, "0")}.webp?v=2`;
 
 export interface StoryBeat {
   id: string;
@@ -30,13 +30,13 @@ export interface StoryBeat {
 const DEFAULT_BEATS: StoryBeat[] = [
   {
     id: "beat-hero",
-    eyebrow: "Gujarat, India · Export-Grade Castor Oil",
+    eyebrow: "Gandhinagar, Gujarat · Export-Grade Castor Oil",
     title: "India's Trusted",
     highlight: "Castor Oil Export Partner",
     description:
-      "Supplying premium quality castor oil and castor oil derivatives to global markets with consistent quality, reliable logistics, and international standards.",
+      "Supplying Castor Oil Commercial, Castor Oil F.S.G, and Castor Oil P.P. (Pale Press) for global industrial and formulation buyers.",
     badgeLabel: "Pure Origin",
-    badgeSublabel: "Gujarat, India · Export Grade",
+    badgeSublabel: "Gandhinagar, Gujarat · India",
     range: [0, 0.18],
     align: "left",
     verticalAlign: "center",
@@ -48,11 +48,11 @@ const DEFAULT_BEATS: StoryBeat[] = [
     id: "beat-origin",
     eyebrow: "01 · Direct Sourcing",
     title: "Single-Origin Seeds.",
-    highlight: "Zero-Waste Pressing.",
+    highlight: "Clean Extraction.",
     description:
-      "Sourced directly across Gujarat's castor belt — preserving full ricinoleic purity from farm gate to refining.",
-    badgeLabel: "Cold Pressed",
-    badgeSublabel: "Zero-Waste Botanical Craft",
+      "Sourced across Gujarat's castor belt with batch traceability from seed intake to finished export lot.",
+    badgeLabel: "Direct Sourcing",
+    badgeSublabel: "Traceable Gujarat Castor Lots",
     range: [0.24, 0.46],
     align: "left",
     verticalAlign: "center",
@@ -61,9 +61,9 @@ const DEFAULT_BEATS: StoryBeat[] = [
     id: "beat-quality",
     eyebrow: "02 · Quality Assurance",
     title: "88%+ Ricinoleic Acid.",
-    highlight: "100% Batch QC.",
+    highlight: "Lab-Verified Lots.",
     description:
-      "FFA, moisture, Lovibond color, viscosity, and GC-FID profiling verified independently before every shipment.",
+      "Acid value, moisture, Lovibond color, viscosity, and fatty-acid profile verified before dispatch.",
     badgeLabel: "Lab Verified",
     badgeSublabel: "88%+ Ricinoleic Acid Purity",
     range: [0.54, 0.76],
@@ -72,7 +72,7 @@ const DEFAULT_BEATS: StoryBeat[] = [
   },
   {
     id: "beat-cta",
-    eyebrow: "03 · Global Export Desk",
+    eyebrow: "03 · Export Logistics",
     title: "Global Trade Lanes.",
     highlight: "Ready for Bulk Export.",
     description:
@@ -83,17 +83,16 @@ const DEFAULT_BEATS: StoryBeat[] = [
     align: "center",
     verticalAlign: "bottom",
     primaryCta: { label: "Request a Quote", href: "/inquiry" },
-    secondaryCta: { label: "Product Catalog", href: "/products", icon: "download" },
+    secondaryCta: { label: "View Catalogue", href: "/products", icon: "download" },
   },
 ];
 
-// Normalized watermark center & size in the 1920x1080 source frames
-// Measured: x=1705..1775, y=865..934 (center x=1740, y=900)
+// Normalized watermark center & size in the 1280x720 source frames (sparkle x=1137..1183, y=577..622)
 const WATERMARK_NORM = {
-  cx: 1740 / 1920,
-  cy: 900 / 1080,
-  w: 112 / 1920,
-  h: 112 / 1080,
+  cx: 1160 / 1280,
+  cy: 600 / 720,
+  w: 76 / 1280,
+  h: 76 / 720,
 };
 
 export interface ScrollVideoHeroProps {
@@ -199,7 +198,7 @@ export function ScrollVideoHero({
     ctx.fillRect(0, 0, targetW, targetH);
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
-    // Keep the contextual golden-brown badge pixel-locked over the bottom-right video corner
+    // Keep the contextual navy/gold rectangle locked directly over the bottom-right corner
     const badgeEl = badgeBoxRef.current;
     if (badgeEl) {
       const cssDrawW = drawW / dpr;
@@ -210,9 +209,8 @@ export function ScrollVideoHero({
       const wmCenterX = cssOffsetX + cssDrawW * WATERMARK_NORM.cx;
       const wmCenterY = cssOffsetY + cssDrawH * WATERMARK_NORM.cy;
       const wmMinW = Math.max(196, cssDrawW * WATERMARK_NORM.w * 1.9);
-      const wmMinH = Math.max(76, cssDrawH * WATERMARK_NORM.h * 0.92);
+      const wmMinH = Math.max(74, cssDrawH * WATERMARK_NORM.h * 0.92);
 
-      // Hide gracefully if cover crop pushes the watermark completely outside viewport on narrow phones
       const visible =
         wmCenterX < cssWidth + 24 &&
         wmCenterX > -24 &&
@@ -279,7 +277,7 @@ export function ScrollVideoHero({
       typeof window !== "undefined" &&
       window.matchMedia("(max-width: 767px)").matches;
     const resolvePath = useMobile
-      ? mobileFramePath ?? ((i: number) => `${mobileFramesDir}/frame_${String(i).padStart(4, "0")}.webp`)
+      ? mobileFramePath ?? ((i: number) => `${mobileFramesDir}/frame_${String(i).padStart(4, "0")}.webp?v=2`)
       : framePath;
 
     let loadedCount = 0;
@@ -445,7 +443,7 @@ export function ScrollVideoHero({
     });
     activeBeatIndexRef.current = highestActive;
 
-    // Pick closest active beat (or transition midpoint) for the contextual corner badge
+    // Update contextual bottom-right box text to match the active scroll beat
     let badgeBeatIdx = 0;
     for (let i = 0; i < beats.length; i++) {
       if (progress >= beats[i].range[0] - 0.03) {
@@ -498,10 +496,9 @@ export function ScrollVideoHero({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: `+=${scrollDistance}`,
-          pin: true,
+          end: "bottom bottom",
+          pin: false,
           scrub,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             renderFrame(playhead.frame);
@@ -523,11 +520,12 @@ export function ScrollVideoHero({
     <section
       ref={sectionRef}
       aria-label="Glisten International showcase"
-      className="relative w-full bg-navy-dark overflow-hidden"
+      style={{ height: reducedMotion ? "auto" : `calc(100svh + ${scrollDistance}px)` }}
+      className="relative w-full bg-navy-dark"
     >
       <div
         ref={stageRef}
-        className="relative w-full h-[100svh] min-h-[560px] max-h-[1200px] overflow-hidden"
+        className="sticky top-0 w-full h-[100svh] min-h-[560px] max-h-[1200px] overflow-hidden"
       >
         {/* High-DPI WebP Sequence Canvas */}
         <canvas
@@ -590,12 +588,12 @@ export function ScrollVideoHero({
                 className={`absolute inset-x-6 inset-y-0 flex flex-col ${vAlign} will-change-transform`}
               >
                 <div className={`${maxW} flex flex-col ${alignment}`}>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-dark/55 backdrop-blur-md px-3.5 py-1.5 mb-5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-soft shrink-0" />
-                    <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-soft">
-                      {beat.eyebrow}
-                    </span>
-                  </div>
+                  <span
+                    className="eyebrow mb-5"
+                    style={{ color: "var(--gold-soft)" }}
+                  >
+                    {beat.eyebrow}
+                  </span>
 
                   {idx === 0 ? (
                     <h1 className="font-display text-[36px] sm:text-5xl lg:text-[58px] font-medium tracking-[-0.025em] text-white leading-[1.04] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
@@ -657,11 +655,11 @@ export function ScrollVideoHero({
           })}
         </div>
 
-        {/* Contextual solid navy/gold brand plate covering the bottom-right video corner watermark */}
+        {/* Contextual solid navy/gold rectangle covering the bottom-right video corner */}
         <div
           ref={badgeBoxRef}
           className="absolute z-20 hidden flex-col justify-center rounded-xl bg-navy-dark border border-gold/45 px-4 py-3 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.6)] pointer-events-none select-none"
-          style={{ minWidth: 196, minHeight: 76 }}
+          style={{ minWidth: 196, minHeight: 74 }}
         >
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-gold-soft shrink-0" />

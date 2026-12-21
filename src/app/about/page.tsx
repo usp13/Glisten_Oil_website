@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Award, Globe2, Heart, Target, Eye, Sparkles } from "lucide-react";
+import { Award, Globe2, Heart, Target, Eye, ShieldCheck } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import { PageHero, CTABanner } from "@/components/site/SharedSections";
 
@@ -92,7 +92,6 @@ export default function AboutPage() {
       </section>
 
       <section className="py-20 lg:py-28 bg-navy-dark text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_30%,color-mix(in_oklab,var(--green)_40%,transparent),transparent_50%)]" />
         <div className="container-x relative">
           <Reveal className="max-w-2xl">
             <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>
@@ -106,7 +105,7 @@ export default function AboutPage() {
             {[
               { Icon: Globe2, t: "Export-Oriented Company", d: "Built from day one around international trade standards." },
               { Icon: Award, t: "Direct Gujarat Sourcing", d: "Working directly in India's leading castor-producing belt." },
-              { Icon: Sparkles, t: "Quality Assurance", d: "Pharmacopeia-grade testing verified at batch level." },
+              { Icon: ShieldCheck, t: "Quality Assurance", d: "Pharmacopeia-grade testing verified at batch level." },
               { Icon: Target, t: "Competitive Pricing", d: "Direct-from-source advantage with transparent Incoterms." },
               { Icon: Heart, t: "Timely Dispatch", d: "Coordinated shipping through Mundra and Kandla ports." },
               { Icon: Eye, t: "Customer-Centric", d: "Responsive, dedicated support for every inquiry." },

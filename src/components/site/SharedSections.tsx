@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, CheckCircle2, Send, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 export function PageHero({
@@ -15,8 +15,7 @@ export function PageHero({
   sub: string;
 }) {
   return (
-    <section className="pt-36 pb-16 lg:pt-48 lg:pb-28 bg-navy-dark text-white relative overflow-hidden">
-      <div className="absolute inset-0 opacity-50 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_oklab,var(--gold)_18%,transparent),transparent_60%),radial-gradient(ellipse_at_bottom_left,color-mix(in_oklab,var(--green)_25%,transparent),transparent_60%)]" />
+    <section className="pt-36 pb-16 lg:pt-44 lg:pb-24 bg-navy-dark text-white relative overflow-hidden border-b border-white/10">
       <div className="container-x relative">
         <Reveal className="max-w-4xl">
           <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>
@@ -37,7 +36,7 @@ export function CTABanner({ image }: { image: string }) {
     <section className="py-20 lg:py-24 bg-white">
       <div className="container-x">
         <Reveal>
-          <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 lg:p-20 text-white">
+          <div className="relative rounded-2xl overflow-hidden p-8 sm:p-12 lg:p-16 text-white">
             <img
               src={image}
               alt=""
@@ -69,31 +68,8 @@ export function CTABanner({ image }: { image: string }) {
   );
 }
 
-export function ComingSoon({ compact = false }: { compact?: boolean }) {
-  return (
-    <section
-      className={`${compact ? "py-20" : "py-28 lg:py-36"} bg-navy-dark text-white relative overflow-hidden`}
-    >
-      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_85%_15%,color-mix(in_oklab,var(--gold)_28%,transparent),transparent_55%),radial-gradient(circle_at_10%_90%,color-mix(in_oklab,var(--green)_30%,transparent),transparent_55%)]" />
-      <div className="container-x relative">
-        <Reveal className="max-w-2xl mx-auto text-center">
-          <span
-            className="eyebrow inline-flex items-center gap-2"
-            style={{ color: "var(--gold-soft)" }}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            Coming Soon
-          </span>
-          <h2 className="font-display text-white text-[clamp(1.8rem,3.5vw,2.8rem)] leading-[1.15] tracking-[-0.02em] mt-6 text-balance">
-            More products are <span className="italic text-gold-soft">coming soon.</span>
-          </h2>
-          <p className="mt-4 text-white/70 leading-relaxed max-w-lg mx-auto">
-            Stay tuned — we are expanding our product portfolio with new products very soon.
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
+export function ComingSoon() {
+  return null;
 }
 
 export function ContactForm() {

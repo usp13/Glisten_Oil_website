@@ -8,7 +8,7 @@ import {
   Truck,
   Globe2,
   Award,
-  Sparkles,
+  Flower2,
   FileText,
   CheckCircle2,
   Building2,
@@ -24,43 +24,37 @@ import {
   Download,
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-import { ComingSoon } from "./SharedSections";
 import { ScrollVideoHero } from "@/components/landing/ScrollVideoHero";
 
 export const AGRI_PRODUCTS = [
   {
-    name: "First Press Grade Castor Oil",
-    category: "Castor Oils",
-    desc: "Cold-pressed, FSG quality with premium clarity and viscosity.",
-    apps: "Pharma, lubricants",
+    name: "Castor Oil Commercial",
+    category: "Commercial",
+    cas: "8001-79-4",
+    hs: "1515.30",
+    acidValue: "≤ 4.0 mg KOH/g",
+    desc: "Industrial-grade castor oil for bulk manufacturing, lubricants, coatings, and polymers.",
+    apps: "Coatings, polymers, industrial",
     img: "/agri/product-oil.jpg",
   },
   {
-    name: "Commercial Grade Castor Oil",
-    category: "Castor Oils",
-    desc: "Reliable industrial-grade oil for bulk manufacturing applications.",
-    apps: "Coatings, polymers",
+    name: "Castor Oil F.S.G",
+    category: "F.S.G",
+    cas: "8001-79-4",
+    hs: "1515.30",
+    acidValue: "≤ 2.0 mg KOH/g",
+    desc: "First Special Grade with consistent clarity, high viscosity, and low moisture for export.",
+    apps: "Chemical synthesis, lubricants",
     img: "/agri/product-oil.jpg",
   },
   {
-    name: "Pale Pressed Castor Oil",
-    category: "Castor Oils",
-    desc: "Light-color premium oil with low acid value for sensitive uses.",
-    apps: "Cosmetics, soaps",
-    img: "/agri/product-oil.jpg",
-  },
-  {
-    name: "Refined Castor Oil",
-    category: "Castor Oils",
-    desc: "Bleached and deodorized for high-purity end products.",
-    apps: "Pharma, food-grade",
-    img: "/agri/product-oil.jpg",
-  },
-  {
-    name: "Hydrogenated Castor Oil",
-    category: "Derivatives",
-    desc: "Solid waxy form ideal for cosmetics, candles and industrial wax.",
-    apps: "Cosmetics, lubricants",
+    name: "Castor Oil P.P. (Pale Press)",
+    category: "Pale Press",
+    cas: "8001-79-4",
+    hs: "1515.30",
+    acidValue: "≤ 0.8 mg KOH/g",
+    desc: "Low-color, low-acid pale pressed oil for cosmetics, clear coatings, and specialty inks.",
+    apps: "Cosmetics, soaps, inks",
     img: "/agri/product-oil.jpg",
   },
 ];
@@ -69,7 +63,7 @@ const standards = ["ISO 9001", "FSSAI", "APEDA", "GACC", "REACH", "Kosher", "Hal
 
 const industries = [
   { name: "Pharmaceuticals", Icon: FlaskConical },
-  { name: "Cosmetics & Personal Care", Icon: Sparkles },
+  { name: "Cosmetics & Personal Care", Icon: Flower2 },
   { name: "Lubricants", Icon: Droplets },
   { name: "Paints & Coatings", Icon: Paintbrush },
   { name: "Chemicals", Icon: Beaker },
@@ -108,7 +102,6 @@ export function HomeClient() {
       <Marquee />
       <About />
       <Products />
-      <ComingSoon compact />
       <Industries />
       <WhyUs />
       <QualityAssurance />
@@ -227,28 +220,33 @@ function Products() {
           </Reveal>
         </div>
 
-        <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {AGRI_PRODUCTS.map((p) => (
             <StaggerItem key={p.name}>
-              <article className="group relative h-full bg-white border border-border rounded-2xl overflow-hidden hover:border-green/40 hover:shadow-2xl hover:shadow-navy/5 transition-all duration-500 flex flex-col">
+              <article className="group relative h-full bg-white border border-border rounded-xl overflow-hidden hover:border-green/50 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 flex flex-col">
                 <div className="aspect-[4/3] overflow-hidden bg-secondary">
                   <img
                     src={p.img}
                     alt={p.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-green font-semibold">
-                    {p.apps}
+                  <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.16em] font-semibold">
+                    <span className="text-green">{p.apps}</span>
+                    <span className="text-muted-foreground">HS {p.hs}</span>
                   </div>
                   <h3 className="mt-2 font-display text-xl text-navy leading-tight">{p.name}</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">{p.desc}</p>
-                  <div className="mt-5 pt-5 border-t border-border flex items-center justify-between text-sm">
+                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed flex-1">{p.desc}</p>
+                  <div className="mt-4 pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted-foreground">
+                    <span>CAS {p.cas}</span>
+                    <span className="font-medium text-navy">{p.acidValue}</span>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-border flex items-center justify-between text-sm">
                     <a
-                      href="/catalog/gi-agri-exports-product-catalog.pdf"
+                      href="/catalog/glisten-international-corporate-brochure.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-navy font-medium hover:text-green transition-colors"
@@ -275,8 +273,7 @@ function Products() {
 
 function Industries() {
   return (
-    <section className="py-20 lg:py-36 bg-navy-dark text-white relative overflow-hidden">
-      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_15%_20%,color-mix(in_oklab,var(--green)_35%,transparent),transparent_50%),radial-gradient(circle_at_85%_85%,color-mix(in_oklab,var(--gold)_22%,transparent),transparent_50%)]" />
+    <section className="py-20 lg:py-32 bg-navy-dark text-white relative overflow-hidden">
       <div className="container-x relative">
         <Reveal className="max-w-3xl">
           <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>
@@ -317,8 +314,8 @@ function WhyUs() {
         <Reveal className="max-w-3xl mb-14 lg:mb-16">
           <span className="eyebrow">Why Choose Us</span>
           <h2 className="section-title mt-5 text-balance">
-            Built for buyers who can&apos;t afford to{" "}
-            <span className="italic text-green-dark">guess.</span>
+            Structured for reliable{" "}
+            <span className="italic text-green-dark">international procurement.</span>
           </h2>
         </Reveal>
 
@@ -412,8 +409,8 @@ function ExportProcess() {
         <Reveal className="max-w-3xl mb-14 lg:mb-16">
           <span className="eyebrow">Export Process</span>
           <h2 className="section-title mt-5 text-balance">
-            A predictable journey, from{" "}
-            <span className="italic text-green-dark">inquiry to delivery.</span>
+            From initial inquiry{" "}
+            <span className="italic text-green-dark">to port dispatch.</span>
           </h2>
         </Reveal>
 
@@ -445,8 +442,7 @@ function Catalog() {
     >
       <div className="container-x">
         <Reveal>
-          <div className="relative bg-navy-dark text-white rounded-3xl overflow-hidden p-8 sm:p-10 lg:p-16 grid lg:grid-cols-2 gap-10 items-center">
-            <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-green/20 blur-3xl" />
+          <div className="relative bg-navy-dark text-white rounded-2xl overflow-hidden p-8 sm:p-10 lg:p-14 grid lg:grid-cols-2 gap-10 items-center border border-white/10">
             <div className="relative">
               <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>
                 Product Catalog
@@ -461,14 +457,14 @@ function Catalog() {
             </div>
             <div className="relative flex flex-wrap gap-3 lg:justify-end">
               <a
-                href="/catalog/gi-agri-exports-product-catalog.pdf"
+                href="/catalog/glisten-international-corporate-brochure.pdf"
                 download
                 className="btn-primary"
               >
                 <Download className="w-4 h-4" /> Download Catalog (PDF)
               </a>
               <a
-                href="/catalog/gi-agri-exports-product-catalog.pdf"
+                href="/api/documents/tds-fsg-castor-oil"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost"

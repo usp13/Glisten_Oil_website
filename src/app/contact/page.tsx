@@ -61,7 +61,7 @@ export default function ContactPage() {
                   href: COMPANY.instagramUrl,
                   external: true,
                 },
-                { Icon: MapPin, label: "Location", value: "Gujarat, India", external: false },
+                { Icon: MapPin, label: "Office Address", value: COMPANY.hqAddress, external: false },
                 { Icon: Clock, label: "Hours", value: "Mon – Sat · 9:00 to 18:00 IST", external: false },
               ].map(({ Icon, label, value, href, external }) => (
                 <a

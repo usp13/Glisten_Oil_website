@@ -111,7 +111,7 @@ export function Footer() {
 
         <div className="mt-12 sm:mt-14 pt-6 border-t border-[#E7DDD0] flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-[12px] text-[#665B50] text-center sm:text-left">
           <p>© 2026 Glisten International. All rights reserved.</p>
-          <p>Castor Oil Processors &amp; Global Exporters — Gujarat, India</p>
+          <p>Castor Oil Global Exporters — Gandhinagar, Gujarat, 382421</p>
         </div>
       </div>
     </footer>

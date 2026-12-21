@@ -4,7 +4,7 @@ import { ProductsPageClient } from "@/components/site/ProductsPageClient";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Premium castor oil grades, pale pressed, refined, and hydrogenated castor oil derivatives for global export.",
+    "Explore Glisten International's castor oil catalogue: Castor Oil Commercial, Castor Oil F.S.G, and Castor Oil P.P. (Pale Press).",
 };
 
 export default function ProductsPage() {

@@ -84,7 +84,7 @@ export function generateSimplePdf(opts: {
 
   // Updated line
   streamLines.push("0.4 0.357 0.314 rg");
-  streamLines.push(`BT /F1 10 Tf 48 ${y} Td (Last Updated: ${escapePdfText(opts.updatedAt)}   |   Origin: Gujarat, India) Tj ET`);
+  streamLines.push(`BT /F1 10 Tf 48 ${y} Td (Last Updated: ${escapePdfText(opts.updatedAt)}   |   Office: Gandhinagar, Gujarat, 382421) Tj ET`);
   y -= 28;
 
   // Summary paragraph

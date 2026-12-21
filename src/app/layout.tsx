@@ -4,7 +4,7 @@ import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { QuoteProvider } from "@/components/QuoteContext";
-import { SiteHeader, SiteFooter, FloatingActions } from "@/components/site/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/Layout";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -34,7 +34,6 @@ export default function RootLayout({
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
-          <FloatingActions />
         </QuoteProvider>
       </body>
     </html>

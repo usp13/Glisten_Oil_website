@@ -6,16 +6,6 @@ import { useEffect, useState } from "react";
 import { Menu, X, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { COMPANY } from "@/data/company";
 
-const Linkedin = (p: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...p}>
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8 10H5v9h3v-9zm-1.5-5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zM19 14.5c0-2.5-1.6-3.7-3.3-3.7-1.3 0-2 .7-2.3 1.2V11h-3v9h3v-4.9c0-.4 0-.8.1-1.1.3-.7.9-1.4 1.9-1.4 1.3 0 1.8 1 1.8 2.5V20h3v-5.5z" />
-  </svg>
-);
-const Facebook = (p: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...p}>
-    <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.2-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21h3z" />
-  </svg>
-);
 const Instagram = (p: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" {...p}>
     <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -176,8 +166,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy-dark text-white/80 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_0%,color-mix(in_oklab,var(--green)_40%,transparent),transparent_50%),radial-gradient(circle_at_80%_100%,color-mix(in_oklab,var(--gold)_25%,transparent),transparent_50%)]" />
+    <footer className="bg-navy-dark text-white/80 relative overflow-hidden border-t border-white/10">
       <div className="container-x relative py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
@@ -222,20 +211,6 @@ export function SiteFooter() {
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-green hover:border-green transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-green hover:border-green transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
             </div>
           </div>
 
@@ -269,7 +244,7 @@ export function SiteFooter() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 mt-0.5 text-green shrink-0" />
-                <span>Gujarat, India</span>
+                <span>{COMPANY.hqAddress}</span>
               </li>
             </ul>
           </div>
@@ -284,21 +259,9 @@ export function SiteFooter() {
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
           <p>© 2026 Glisten International. All Rights Reserved.</p>
-          <p>Designed for global trade · Made in India</p>
+          <p>Gandhinagar, Gujarat, India</p>
         </div>
       </div>
     </footer>
-  );
-}
-
-export function FloatingActions() {
-  return (
-    <Link
-      href="/inquiry"
-      className="fixed bottom-6 left-6 z-40 hidden md:inline-flex items-center gap-2 bg-navy text-white px-5 py-3 rounded-full shadow-2xl shadow-navy/30 hover:bg-navy-dark transition-all text-sm font-medium"
-    >
-      <Mail className="w-4 h-4 text-gold-soft" />
-      Sticky Inquiry
-    </Link>
   );
 }

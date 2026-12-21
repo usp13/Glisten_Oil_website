@@ -9,8 +9,8 @@ export const COMPANY = {
   whatsappHref: "919054099944",
   instagramHandle: "@glisten.international",
   instagramUrl: "https://www.instagram.com/glisten.international?fqnt=bDY0aDg4ZmhqYWpr",
-  hqAddress: "Plot No. 42, GIDC Industrial Estate, Palanpur – 385001, Gujarat, India",
-  officeAddress: "Suite 604, Amber Business Plaza, Ashram Road, Ahmedabad – 380009, Gujarat, India",
+  hqAddress: "O-417, Siddhraj Zori, Sargasan Cross Road, Sargasan, Gandhinagar, Gujarat, 382421",
+  officeAddress: "O-417, Siddhraj Zori, Sargasan Cross Road, Sargasan, Gandhinagar, Gujarat, 382421",
   ports: ["Mundra Port (INMUN)", "Kandla / Deendayal Port (INIXY)"],
   stats: [
     { value: "FOB / CIF", label: "Global Shipping Terms" },
@@ -26,7 +26,7 @@ export const INDUSTRIES = [
     title: "Cosmetics & Personal Care",
     summary:
       "Luminous emollient stability, pigment wetting, and rich viscosity for clean beauty formulations.",
-    recommendedGrades: ["Cold Pressed Virgin Castor Oil", "Pale Pressed Grade (PPG)", "Hydrogenated Castor Oil (HCO)"],
+    recommendedGrades: ["Castor Oil P.P. (Pale Press)", "Castor Oil F.S.G"],
     applications: ["Lipsticks, glosses & balms", "Hair growth & scalp serums", "Eyelash & brow enhancers", "Creams, lotions & bar soaps"],
     image: "/images/cosmetic-application.jpg",
   },
@@ -35,7 +35,7 @@ export const INDUSTRIES = [
     title: "Pharmaceuticals & Healthcare",
     summary:
       "High-purity pharmacopoeia grades backed by full batch traceability, COA, and stability protocols.",
-    recommendedGrades: ["Refined BP / USP / EP Grade", "Pale Pressed Grade (PPG)"],
+    recommendedGrades: ["Castor Oil P.P. (Pale Press)", "Castor Oil F.S.G"],
     applications: ["Oral & topical excipients", "Soft gelatin capsule vehicles", "Ophthalmic lubricants", "Dermatological ointments"],
     image: "/images/lab-quality.jpg",
   },
@@ -44,7 +44,7 @@ export const INDUSTRIES = [
     title: "Lubricants & Industrial Greases",
     summary:
       "Naturally polar fatty-acid esters providing superior metal adhesion, lubricity, and biodegradability.",
-    recommendedGrades: ["12-Hydroxy Stearic Acid (12-HSA)", "Hydrogenated Castor Oil (HCO)", "First Special Grade (FSG)"],
+    recommendedGrades: ["Castor Oil F.S.G", "Castor Oil Commercial"],
     applications: ["Lithium & calcium complex greases", "High-temp automotive oils", "Metalworking & cutting fluids", "Bio-based hydraulic oils"],
     image: "/images/export-packaging.jpg",
   },
@@ -53,7 +53,7 @@ export const INDUSTRIES = [
     title: "Paints, Coatings & Polymers",
     summary:
       "Reactive hydroxyl groups enable durable polyurethanes, alkyd resins, and low-VOC industrial finishes.",
-    recommendedGrades: ["First Special Grade (FSG)", "Pale Pressed Grade (PPG)", "Ricinoleic Acid"],
+    recommendedGrades: ["Castor Oil Commercial", "Castor Oil F.S.G", "Castor Oil P.P. (Pale Press)"],
     applications: ["Alkyd & epoxy ester resins", "Polyurethane foams & sealants", "Printing inks & varnishes", "Plasticizers & adhesives"],
     image: "/images/hero-castor-oil.jpg",
   },
@@ -62,7 +62,7 @@ export const INDUSTRIES = [
     title: "Agriculture & Soil Health",
     summary:
       "Slow-release organic nitrogen and natural nematicidal properties supporting regenerative farming.",
-    recommendedGrades: ["De-Oiled Castor Meal (Organic Fertilizer)"],
+    recommendedGrades: ["Castor Oil Commercial"],
     applications: ["Organic row-crop nutrition", "Tea, coffee & spice estates", "Vineyards & citrus groves", "Potting blends & turf care"],
     image: "/images/sustainability-farm.jpg",
   },
@@ -70,7 +70,7 @@ export const INDUSTRIES = [
 
 export const CERTIFICATIONS = [
   { code: "ISO 9001:2015", title: "Quality Management System", desc: "End-to-end process governance from raw seed grading to vessel dispatch." },
-  { code: "ISO 14001:2015", title: "Environmental Management", desc: "Closed-loop solvent recovery, water recycling, and zero-waste castor meal utilization." },
+  { code: "ISO 14001:2015", title: "Environmental Management", desc: "Closed-loop solvent recovery, water recycling, and zero-waste plant operations." },
   { code: "GMP Certified", title: "Good Manufacturing Practice", desc: "Dedicated stainless-steel refining lines for cosmetic and pharmacopoeia grades." },
   { code: "REACH Compliant", title: "EU Chemical Registration", desc: "Full compliance supporting seamless bulk importation into European Union markets." },
   { code: "Kosher & Halal", title: "Dietary & Purity Assurance", desc: "Certified 100% plant-derived processing free from animal or synthetic cross-contact." },
@@ -83,7 +83,7 @@ export const PACKAGING_OPTIONS = [
     type: "Rigid Industrial Drum",
     capacity20: "80 Drums (16 MT net)",
     capacity40: "120 Drums (24 MT net)",
-    bestFor: "FSG, PPG, BP/USP/EP, Ricinoleic Acid",
+    bestFor: "Castor Oil Commercial, F.S.G, P.P. (Pale Press)",
     features: ["New epoxy/lacquer lined options", "Palletized (4 drums/pallet) or floor-loaded", "Tamper-evident cap seals"],
   },
   {
@@ -115,7 +115,7 @@ export const PACKAGING_OPTIONS = [
     type: "Heated Bulk Tank",
     capacity20: "20–24 MT net",
     capacity40: "Intermodal global transit",
-    bestFor: "Nitrogen-purged BP/USP & chemical contracts",
+    bestFor: "Bulk export contracts (F.S.G & P.P.)",
     features: ["316L stainless-steel vessel", "Steam coil heating for rapid discharge", "Full intermodal sea-rail-road flexibility"],
   },
   {
@@ -123,7 +123,7 @@ export const PACKAGING_OPTIONS = [
     type: "Solid & Derivative Packaging",
     capacity20: "14–16 MT (Palletized)",
     capacity40: "24–26 MT (Floor/Jumbo)",
-    bestFor: "HCO Flakes, 12-HSA & Castor Meal",
+    bestFor: "Custom bulk solid export orders",
     features: ["Moisture-barrier inner liners", "Shrink-wrapped heat-treated pallets", "Custom stencil & barcoded batch labels"],
   },
 ];

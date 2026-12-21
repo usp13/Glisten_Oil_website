@@ -104,7 +104,7 @@ export default function PackagingPage() {
               <h3 className="font-display text-3xl font-medium text-[#1F1A15]">Primary Export Ports</h3>
             </div>
             <p className="text-[14.5px] leading-relaxed text-[#665B50]">
-              Our Palanpur plant connects directly via national highway and rail freight corridors to India&apos;s two
+              Our Gandhinagar export operations connect directly via national highway and rail freight corridors to India&apos;s two
               deepest western container ports—delivering weekly liner sailings worldwide.
             </p>
             <div className="space-y-3 pt-2">
